@@ -1,0 +1,177 @@
+D:\MULAI PROJECT PAPER SCRAPPING UGI DAN AQIS JULI 2026\GOOGLE PLAY\Aplikasi Python Streamlit untuk Scrapping Google Play
+
+D:/MULAI PROJECT PAPER SCRAPPING UGI DAN AQIS JULI 2026/GOOGLE PLAY/Aplikasi Python Streamlit untuk Scrapping Google Play
+
+python -m streamlit run main.py
+
+pip install -r requirements.txt
+
+python -m pip install -r requirements.txt
+
+#Scrape desired number of reviews
+#Run kode ini jika ingin scrape data dengan jumlah tertentu. Ganti (misal, ingin scrape sejumlah 1000, maka ganti kode , count = 1000 )
+
+from google_play_scraper import Sort, reviews
+
+result, continuation_token = reviews(
+    'id.go.pajak.djp',
+    lang='id', # defaults to 'en'
+    country='id', # defaults to 'us'
+    sort=Sort.MOST_RELEVANT, # defaults to Sort.MOST_RELEVANT you can use Sort.NEWEST to get newst reviews
+    count= 500000, # defaults to 100
+    filter_score_with=None # defaults to None(means all score) Use 1 or 2 or 3 or 4 or 5 to select certain score
+)
+
+
+df_busu = pd.DataFrame(np.array(result),columns=['review'])
+
+df_busu = df_busu.join(pd.DataFrame(df_busu.pop('review').tolist()))
+
+df_busu.head()
+
+len(df_busu.index) #count the number of data we got
+
+
+df_busu[['userName', 'score','at', 'content']].head()  #preview userName, rating, date-time, and reviews only
+
+
+#Run This Code to Sort the Data By Date
+
+new_df = df_busu[['userName', 'score','at', 'content']]
+sorted_df = new_df.sort_values(by='at', ascending=True) #Sort by Newst, change to True if you want to sort by Oldest.
+sorted_df.head()
+
+
+my_df = sorted_df[['userName', 'score','at', 'content']] #get userName, rating, date-time, and reviews only
+
+
+my_df.head()
+
+
+# Convert 'at' column to datetime
+df_busu['at'] = pd.to_datetime(df_busu['at'], errors='coerce')
+
+# Extract year from 'at' column
+df_busu['year'] = df_busu['at'].dt.year
+
+# Count the frequency of reviews per year
+yearly_counts = df_busu['year'].value_counts().sort_index()
+
+# Display the distribution by year
+yearly_counts.plot(kind='bar', figsize=(10, 6), color='skyblue', title='Distribusi Frekuensi Ulasan per Tahun')
+
+# Show the plot
+import matplotlib.pyplot as plt
+plt.xlabel('Tahun')
+plt.ylabel('Jumlah Ulasan')
+plt.show()
+
+# You can also preview the distribution of reviews by year
+yearly_counts
+
+
+
+# Tambahkan kolom 'year' ke dalam DataFrame
+df_busu['year'] = df_busu['at'].dt.year
+
+# Menampilkan DataFrame dengan kolom 'year' yang baru ditambahkan
+df_busu[['userName', 'score', 'at', 'content', 'year']].head()
+
+# Jika kamu ingin melihat keseluruhan DataFrame, kamu bisa menggunakan perintah berikut
+df_busu.head()  # Hanya akan menampilkan beberapa baris pertama
+
+
+# Pastikan kita sudah mengimpor library yang diperlukan
+from google.colab import files
+
+# Menyimpan DataFrame ke dalam file Excel dengan nama "data1.xlsx"
+file_path = '/content/data_mpajak_belum_klasifikasi.xlsx'  # Tentukan path file di Google Colab
+
+# Simpan DataFrame ke dalam file Excel
+df_busu.to_excel(file_path, index=False)
+
+# Mengunduh file Excel yang sudah dibuat
+files.download(file_path)
+
+
+
+
+
+
+
+
+
+dari kode python saya di atas,silahkan gunakan seperlunya, agar Anda bisa membuatkan saya aplikasi python streamlit, yang fleksibel, sedemikian rupa sehingga:
+
+1. Pengguna dapat memasukkan URL yang akan ditarik di google play, contoh:
+
+https://play.google.com/store/apps/details?id=com.tokopedia.tkpd&gl=ID
+https://play.google.com/store/apps/details?id=com.icon.pln123&hl=en-US
+https://play.google.com/store/apps/details?id=com.lazada.android&hl=id
+
+2. Pengguna dapat menentukan jumlah percakapan yang akan diambil
+
+
+3. pengguna dapat menentukan pilihan Sort.MOST_RELEVANT atau Sort.NEWEST
+
+4. pengguna dapat melakukan filter tahun yang akan ditarik (rentang interval tahun)
+
+5. menampilkan distribusi frekuensi dan persentase data yang diperoleh
+
+6. data dapat didownload dalam excel, 
+
+pada aplikasinya buat dalam bentuk seperti tab
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,5 @@
+streamlit
+pandas
+matplotlib
+openpyxl
+google-play-scraper==1.2.7
